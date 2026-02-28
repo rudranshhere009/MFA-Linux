@@ -1,1 +1,1 @@
-# MFA-Linux
+# Conman - Multi Factor Authentication Tool

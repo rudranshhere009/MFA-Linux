@@ -1,0 +1,71 @@
+:root {
+  --bg-a: #0f172a;
+  --bg-b: #1e293b;
+  --panel: #ffffff;
+  --accent: #06b6d4;
+  --accent-2: #22d3ee;
+  --ink: #0b1020;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Outfit", sans-serif;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(34, 211, 238, 0.2), transparent 35%),
+    radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.18), transparent 40%),
+    linear-gradient(140deg, var(--bg-a), var(--bg-b));
+  min-height: 100vh;
+}
+
+.top-strip {
+  color: #fff;
+  padding: 2rem 0 1.2rem;
+}
+
+.top-strip h1 {
+  margin: 0;
+  font-size: 2.1rem;
+  font-weight: 700;
+}
+
+.top-strip p {
+  margin: 0.4rem 0 0;
+  opacity: 0.9;
+}
+
+.neo-card {
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.97), rgba(241, 245, 249, 0.98));
+}
+
+.neo-card .card-title {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.state-card {
+  border-radius: 18px;
+  background: linear-gradient(135deg, #0891b2, #0ea5e9);
+}
+
+.grid-preview {
+  border-radius: 18px;
+}
+
+.section-label {
+  margin: 0 0 0.35rem;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+table.compact td,
+table.compact th {
+  padding: 0.25rem 0.35rem;
+  text-align: center;
+}

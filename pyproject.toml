@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linux-mfa-grid-auth"
+version = "0.1.0"
+description = "Linux-first MFA tool with dynamic grid challenge and security question fallback."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "MFA Project" }]
+dependencies = [
+  "Flask>=3.0.0",
+]
+
+[project.scripts]
+linux-mfa = "linux_mfa.cli:main"
+linux-mfa-web = "linux_mfa.webapp:run"
+linux-mfa-guard = "linux_mfa.windows_guard:run_guard_ui"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+linux_mfa = ["templates/*.html", "static/css/*.css"]

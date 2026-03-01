@@ -1,0 +1,19 @@
+[Unit]
+Description=Linux MFA Gate on tty1 before display manager
+DefaultDependencies=no
+After=systemd-user-sessions.service local-fs.target
+Before=display-manager.service getty@tty1.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/linux_mfa/.venv/bin/python /usr/local/bin/linux_mfa_gate.py
+StandardInput=tty
+StandardOutput=tty
+StandardError=journal
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+TTYVTDisallocate=yes
+
+[Install]
+WantedBy=multi-user.target

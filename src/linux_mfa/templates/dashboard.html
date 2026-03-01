@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col s12 l8">
+    <div class="card neo-card">
+      <div class="card-content">
+        <span class="card-title">MFA Policy Designer</span>
+        <form method="post" action="{{ url_for('save') }}">
+          <div class="row">
+            <div class="col s12">
+              <p class="section-label">Target Platform</p>
+              <p>
+                {% for p in platforms %}
+                <label style="margin-right: 18px;">
+                  <input name="target_platform" type="radio" value="{{ p }}" {% if config.target_platform == p %}checked{% endif %}>
+                  <span>{{ p|capitalize }}</span>
+                </label>
+                {% endfor %}
+              </p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="input-field col s6">
+              <input id="grid_rows" type="number" name="grid_rows" min="4" max="9" value="{{ config.grid_rows }}">
+              <label class="active" for="grid_rows">Grid Rows</label>
+            </div>
+            <div class="input-field col s6">
+              <input id="grid_cols" type="number" name="grid_cols" min="4" max="9" value="{{ config.grid_cols }}">
+              <label class="active" for="grid_cols">Grid Columns</label>
+            </div>
+          </div>
+          <div class="row">
+            <div class="input-field col s6">
+              <input id="challenge_cells" type="number" name="challenge_cells" min="2" max="6" value="{{ config.challenge_cells }}">
+              <label class="active" for="challenge_cells">Cells per Login</label>
+            </div>
+            <div class="input-field col s6">
+              <input id="max_attempts" type="number" name="max_attempts" min="1" max="5" value="{{ config.max_attempts }}">
+              <label class="active" for="max_attempts">Max Attempts</label>
+            </div>
+          </div>
+          <div class="row">
+            <div class="input-field col s12">
+              <input id="display_manager" type="text" name="display_manager" value="{{ config.display_manager }}">
+              <label class="active" for="display_manager">Linux Display Manager Service (or auto)</label>
+            </div>
+          </div>
+          <div class="row">
+            <div class="input-field col s12">
+              <input id="windows_task_name" type="text" name="windows_task_name" value="{{ config.windows_task_name }}">
+              <label class="active" for="windows_task_name">Windows Scheduled Task Name</label>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col s12 m6">
+              <p class="section-label">Windows Fail Action</p>
+              {% for action in windows_fail_actions %}
+              <p>
+                <label>
+                  <input name="windows_fail_action" type="radio" value="{{ action }}" {% if config.windows_fail_action == action %}checked{% endif %}>
+                  <span>{{ action|capitalize }}</span>
+                </label>
+              </p>
+              {% endfor %}
+            </div>
+            <div class="col s12 m6">
+              <p class="section-label">Windows Guard Mode</p>
+              {% for mode in windows_guard_modes %}
+              <p>
+                <label>
+                  <input name="windows_guard_mode" type="radio" value="{{ mode }}" {% if config.windows_guard_mode == mode %}checked{% endif %}>
+                  <span>{{ mode }}</span>
+                </label>
+              </p>
+              {% endfor %}
+            </div>
+          </div>
+          <div class="row">
+            <div class="input-field col s12">
+              <input id="security_question" type="text" name="security_question" value="{{ config.security_question }}">
+              <label class="active" for="security_question">Security Question</label>
+            </div>
+          </div>
+          <div class="row">
+            <div class="input-field col s12">
+              <input id="security_answer" type="password" name="security_answer">
+              <label for="security_answer">Security Answer (leave blank to keep current)</label>
+            </div>
+          </div>
+          <p>
+            <label>
+              <input type="checkbox" name="allow_security_fallback" {% if config.allow_security_fallback %}checked{% endif %}>
+              <span>Allow security-question fallback</span>
+            </label>
+          </p>
+          <div class="section">
+            <button class="btn waves-effect waves-light btn-large cyan darken-1" type="submit">Save Policy</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col s12 l4">
+    <div class="card white-text state-card">
+      <div class="card-content">
+        <span class="card-title">Runtime Status</span>
+        <p><strong>Target platform:</strong> {{ config.target_platform }}</p>
+        <p><strong>Last attempt:</strong> {{ state.last_attempt_ok }}</p>
+        <p><strong>Failure reason:</strong> {{ state.last_failure_reason or "none" }}</p>
+        <p><strong>Login counter:</strong> {{ state.login_counter }}</p>
+        <p><strong>Updated:</strong> {{ state.last_updated or "n/a" }}</p>
+      </div>
+    </div>
+    <div class="card grid-preview">
+      <div class="card-content">
+        <span class="card-title">Preview Grid</span>
+        <p>Sample prompt: {{ preview_labels|join(', ') }}</p>
+        <table class="striped compact">
+          <thead>
+            <tr>
+              <th>#</th>
+              {% for col in preview_columns %}
+              <th>{{ col }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in preview_grid %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              {% for cell in row %}
+              <td>{{ cell }}</td>
+              {% endfor %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

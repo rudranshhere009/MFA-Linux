@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # MFA Grid Shield (Linux + Windows, Python + small PHP)
 
 Cross-platform MFA authentication project with:
@@ -150,3 +151,6 @@ Output: `dist/linux-mfa-project.zip`
 ## 11) Safety
 
 This tool can lock/logoff users and block login paths. Test on disposable or non-production systems first, and keep recovery access available.
+=======
+# Conman - Multi Factor Authentication Tool
+>>>>>>> 94542a7b919b0abcb6573e21d13883e7a7382941
